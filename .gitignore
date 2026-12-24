@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+desktop.ini
+Thumbs.db
+node_modules/
+.env
