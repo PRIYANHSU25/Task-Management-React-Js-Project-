@@ -1,18 +1,18 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-*{
-  color: #fff;
+@layer base {
+  * {
+    color: #fff;
+  }
+  body {
+    background-color: #111;
+  }
 }
-body{
-  background-color: #111;
+#tasklist::-webkit-scrollbar {
+  background-color: transparent;
+  height: 5px;
 }
-#tasklist::-webkit-scrollbar{
-    background-color: transparent;
-    height: 5px;
-}
-#tasklist::-webkit-scrollbar-thumb{
+#tasklist::-webkit-scrollbar-thumb {
   background-color: rgb(143, 143, 143);
   border-radius: 50px;
 }

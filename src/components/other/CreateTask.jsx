@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react'
+import { useContext, useState } from 'react'
 import { AuthContext } from '../../context/AuthProvider'
 
 const CreateTask = () => {
@@ -11,30 +11,52 @@ const CreateTask = () => {
     const [asignTo, setAsignTo] = useState('')
     const [category, setCategory] = useState('')
 
-    const [newTask, setNewTask] = useState({})
-
     const submitHandler = (e) => {
         e.preventDefault()
 
-        setNewTask({ taskTitle, taskDescription, taskDate, category, active: false, newTask: true, failed: false, completed: false })
+        const trimmedAssignee = asignTo.trim().toLowerCase()
+        if (!taskTitle.trim() || !taskDate || !trimmedAssignee || !category.trim() || !taskDescription.trim()) {
+            alert('Please fill in all task fields.')
+            return
+        }
 
-        const data = userData
+        const targetEmployee = userData.find((elem) => elem.firstName.toLowerCase() === trimmedAssignee)
+        if (!targetEmployee) {
+            alert(`Employee "${asignTo.trim()}" not found.`)
+            return
+        }
 
-        data.forEach(function (elem) {
-            if (asignTo == elem.firstName) {
-                elem.tasks.push(newTask)
-                elem.taskCounts.newTask = elem.taskCounts.newTask + 1
+        const createdTask = {
+            taskTitle: taskTitle.trim(),
+            taskDescription: taskDescription.trim(),
+            taskDate,
+            category: category.trim(),
+            active: false,
+            newTask: true,
+            failed: false,
+            completed: false
+        }
+
+        const updatedData = userData.map((elem) => {
+            if (elem.id !== targetEmployee.id) return elem
+            const updatedTasks = [...elem.tasks, createdTask]
+            return {
+                ...elem,
+                tasks: updatedTasks,
+                taskCounts: {
+                    ...elem.taskCounts,
+                    newTask: elem.taskCounts.newTask + 1
+                }
             }
         })
-        setUserData(data)
-        console.log(data);
+
+        setUserData(updatedData)
 
         setTaskTitle('')
         setCategory('')
         setAsignTo('')
         setTaskDate('')
         setTaskDescription('')
-
     }
 
     return (
